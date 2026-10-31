@@ -1,0 +1,14 @@
+ĐẶT ẢNH QR NGÂN HÀNG VÀO ĐÂY
+
+1) Trong ứng dụng ngân hàng của cô dâu, xuất ảnh QR nhận chuyển khoản.
+   Đặt tên: qr-co-dau.png
+2) Tương tự với chú rể: qr-chu-re.png
+3) Vào src/config/wedding.ts, phần giftAccounts:
+   bride: { ..., qrImage: '/images/qr-co-dau.png' }
+   groom: { ..., qrImage: '/images/qr-chu-re.png' }
+4) Điền bankName, accountNumber, accountHolder chính xác.
+
+HOẶC để qrImage: '' và khai báo bankBin (6 chữ số), accountNumber,
+accountHolder để tạo tự động hình ảnh VietQR qua img.vietqr.io.
+
+Không dùng QR tài khoản giả. Kiểm tra bằng ứng dụng ngân hàng trước khi công bố.

@@ -1,0 +1,41 @@
+import { useRef } from 'react';
+import { Clock3, Heart, MapPin, Navigation } from 'lucide-react';
+import { weddingConfig, type EventDetail } from '../../config/wedding';
+import { formatDate } from '../../utils/date';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+
+function EventCard({ event, ceremony }: { event: EventDetail; ceremony: boolean }) {
+  const mapUrl = event.mapUrl || (event.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.address)}` : '');
+  return (
+    <article className="event-card" data-reveal>
+      <div className="event-card-symbol">{ceremony ? <Heart size={22} strokeWidth={1.3} /> : <span>✳</span>}</div>
+      <span className="eyebrow">{ceremony ? 'LỄ THÀNH HÔN' : 'TIỆC CƯỚI'}</span>
+      <h3>{ceremony ? 'Lễ thành hôn' : 'Tiệc mừng'}</h3>
+      <div className="event-divider" />
+      <div className="event-date">{formatDate(event.date)}</div>
+      <div className="event-time"><Clock3 size={15} />{event.time}</div>
+      <div className="event-location"><MapPin size={18} /><div><strong>{event.location}</strong>
+        <span>{event.address || 'Địa chỉ sẽ được cập nhật'}</span></div></div>
+      {mapUrl ? <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="button-outline event-map"><Navigation size={15} /> XEM BẢN ĐỒ</a> :
+        <span className="event-map-pending">Bản đồ sẽ hiển thị khi bổ sung địa chỉ</span>}
+      <span className="event-card-flower" aria-hidden="true">✳</span>
+    </article>
+  );
+}
+
+export default function WeddingDetails() {
+  const ref = useRef<HTMLElement>(null);
+  useScrollAnimation(ref);
+  return (
+    <section className="section details-section" id="details" ref={ref}>
+      <div className="section-heading" data-reveal>
+        <span className="eyebrow">MONG ĐƯỢC ĐÓN TIẾP BẠN</span>
+        <span className="script heading-script">ngày vui của chúng mình</span>
+        <h2>Thông tin <i>lễ cưới</i></h2>
+        <p>Chúng mình vô cùng hạnh phúc khi được đón tiếp bạn.</p>
+      </div>
+      <div className="events container"><EventCard event={weddingConfig.ceremony} ceremony /><EventCard event={weddingConfig.reception} ceremony={false} /></div>
+      <div className="details-note" data-reveal>SỰ HIỆN DIỆN CỦA BẠN LÀ MÓN QUÀ QUÝ GIÁ NHẤT <span>♥</span></div>
+    </section>
+  );
+}
