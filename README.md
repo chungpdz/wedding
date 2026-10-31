@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+# wedding
+=======
 # Thiệp cưới hồng phấn — React + GSAP + Google Sheets
 
 Website thiệp cưới bằng **React 19, TypeScript, Vite, Tailwind CSS, GSAP + ScrollTrigger, Lenis, Three.js**. Toàn bộ nội dung hiển thị đã được Việt hóa. Form **Xác nhận tham dự (RSVP)** được thiết kế để gửi về **Google Sheets** qua Google Apps Script và API bảo mật phía máy chủ.
@@ -245,3 +248,4 @@ vite.config.ts                   # Chạy API trên local để dễ test
 ## Cập nhật: Chẩn đoán lỗi Google Sheets trả về 502
 
 Xem [`KHAC-PHUC-LOI-GOOGLE-SHEETS-RSVP.md`](./KHAC-PHUC-LOI-GOOGLE-SHEETS-RSVP.md) nếu form thông báo "Chưa nhận được xác nhận từ Google Sheets". Bản mới cung cấp `status` trên phản hồi POST và chỉ thử đọc lại URL phản hồi Google khi gặp 404 chuyển hướng; không tự động gửi lại yêu cầu ghi dữ liệu.
+>>>>>>> 9e73be2 (first commit)
