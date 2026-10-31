@@ -8,9 +8,9 @@ export default {
         mauve: '#A86C7A', plum: '#513A42', champagne: '#C5A37A',
       },
       fontFamily: {
-        display: ['Cormorant Garamond', 'Georgia', 'serif'],
-        body: ['DM Sans', 'sans-serif'],
-        script: ['Allura', 'cursive'],
+        display: ['Playfair Display', 'Noto Serif', 'Georgia', 'serif'],
+        body: ['Be Vietnam Pro', 'Noto Sans', 'Arial', 'sans-serif'],
+        script: ['Dancing Script', 'cursive'],
       },
     },
   },

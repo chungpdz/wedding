@@ -4,9 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { weddingConfig } from '../../config/wedding';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-type Props = { onOpen: () => void };
+type Props = { onOpen: () => void; onStart?: () => void };
 
-export default function Envelope({ onOpen }: Props) {
+export default function Envelope({ onOpen, onStart }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [opening, setOpening] = useState(false);
@@ -20,6 +20,7 @@ export default function Envelope({ onOpen }: Props) {
 
   const open = () => {
     if (opening) return;
+    onStart?.(); // Gọi đồng bộ trong click để trình duyệt cho phép phát nhạc.
     setOpening(true);
     const root = rootRef.current;
     if (!root || reduced) { onOpen(); return; }

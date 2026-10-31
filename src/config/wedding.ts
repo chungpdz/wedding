@@ -34,8 +34,8 @@ export type WeddingBankAccount = {
  * Replace /images/*.jpg or set your own HTTPS URLs.
  */
 export const weddingConfig = {
-  groom: 'Hoàng Nam',
-  bride: 'Minh Anh',
+  groom: 'Đức Chung',
+  bride: 'Hồng Ngọc',
   weddingDate: '2027-03-20T17:00:00+07:00',
   invitationSubtitle: 'Cùng chúng mình viết tiếp câu chuyện tình yêu',
   welcomeMessage: 'Thật hạnh phúc khi có bạn chung vui trong ngày trọng đại của chúng mình.',
@@ -106,7 +106,9 @@ export const weddingConfig = {
   // Public CC0 demo (a flower, not a wedding film). Replace with /videos/wedding-film.mp4.
   weddingVideo: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   isDemoVideo: true,
-  backgroundMusic: '', // Optional: '/audio/wedding.mp3'; never autoplay audio.
+  // Bài nhạc do bạn cung cấp; phát khi khách nhấn Mở thiệp, có nút bật/tắt.
+  backgroundMusic: '/audio/cuoi-nhau-di-yes-i-do.mp3',
+  backgroundMusicVolume: 0.55, // 0 (im lặng) → 1 (âm lượng đầy đủ).
   theme: {
     primary: '#F8E5E9', secondary: '#D9A1AC', background: '#FFF9F6',
     accent: '#A86C7A', gold: '#C5A37A',

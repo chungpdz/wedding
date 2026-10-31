@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Heart, Menu, Music2, VolumeX, X } from 'lucide-react';
 import { weddingConfig } from './config/wedding';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
@@ -26,6 +26,7 @@ export default function App() {
   const progressRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const shouldResumeAfterVideoRef = useRef(false);
   const scrollTo = useSmoothScroll(opened);
   const groomInitial = weddingConfig.groom.trim().charAt(0).toUpperCase();
   const brideInitial = weddingConfig.bride.trim().charAt(0).toUpperCase();
@@ -60,13 +61,43 @@ export default function App() {
   const clickAnchor = (event: MouseEvent<HTMLAnchorElement>, hash: string) => {
     event.preventDefault(); navigate(hash);
   };
-  const toggleMusic = async () => {
+  // Phát nhạc chỉ sau tương tác trực tiếp: click "Mở thiệp" hoặc nút nhạc.
+  // Audio luôn được mount trước khi mở thiệp, tránh browser chặn autoplay.
+  const startMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || !weddingConfig.backgroundMusic) return;
+    audio.volume = Math.max(0, Math.min(1, weddingConfig.backgroundMusicVolume));
+    setMusicError(false);
+    void audio.play().catch(() => {
+      // Nếu trình duyệt chặn hoặc không tải được MP3, khách vẫn có thể bật lại.
+      setMusicError(true);
+      setMusicOn(false);
+    });
+  }, []);
+
+  const toggleMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (musicOn) { audio.pause(); setMusicOn(false); return; }
-    try { await audio.play(); setMusicOn(true); setMusicError(false); }
-    catch { setMusicOn(false); setMusicError(true); }
+    if (!audio.paused) { audio.pause(); return; }
+    startMusic();
   };
+
+  // Không để nhạc nền chồng lên âm thanh trong video cưới.
+  const handleFilmOpenChange = useCallback((isOpen: boolean) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isOpen) {
+      shouldResumeAfterVideoRef.current = !audio.paused;
+      audio.pause();
+    } else if (shouldResumeAfterVideoRef.current) {
+      shouldResumeAfterVideoRef.current = false;
+      // Đóng video bằng click / Escape là hành động chủ động của người dùng.
+      void audio.play().catch(() => {
+        setMusicError(true);
+        setMusicOn(false);
+      });
+    }
+  }, []);
 
   return (
     <>
@@ -87,7 +118,7 @@ export default function App() {
         <LoveStory />
         <SaveTheDate />
         <Gallery />
-        <WeddingFilm />
+        <WeddingFilm onOpenChange={handleFilmOpenChange} />
         <WeddingDetails />
         <RSVP />
         <WeddingGifts />
@@ -98,15 +129,37 @@ export default function App() {
         <span>THƯƠNG GỬI · {weddingConfig.groom.toUpperCase()} & {weddingConfig.bride.toUpperCase()}</span>
         <span>HẠNH PHÚC TRỌN ĐỜI ♡</span>
       </footer>
-      {opened && weddingConfig.backgroundMusic && (
-        <>
-          <audio ref={audioRef} src={weddingConfig.backgroundMusic} loop preload="none" onError={() => { setMusicError(true); setMusicOn(false); }} />
-          <button type="button" className="music-toggle" onClick={toggleMusic} aria-label={musicOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'} title={musicError ? 'Không tải được tệp nhạc' : 'Bật/tắt nhạc'}>
-            {musicOn ? <Music2 size={18} /> : <VolumeX size={18} />}<span>{musicError ? 'LỖI NHẠC' : musicOn ? 'ĐANG PHÁT NHẠC' : 'BẬT NHẠC'}</span>
-          </button>
-        </>
+      {weddingConfig.backgroundMusic && (
+        <audio
+          ref={audioRef}
+          src={weddingConfig.backgroundMusic}
+          loop
+          preload="none"
+          onPlay={() => { setMusicOn(true); setMusicError(false); }}
+          onPause={() => setMusicOn(false)}
+          onError={() => { setMusicError(true); setMusicOn(false); }}
+        />
       )}
-      {!opened && <Envelope onOpen={() => { setOpened(true); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
+      {opened && weddingConfig.backgroundMusic && (
+        <button
+          type="button"
+          className={`music-toggle ${musicOn ? 'music-toggle--playing' : ''}`}
+          onClick={toggleMusic}
+          aria-pressed={musicOn}
+          aria-label={musicOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
+          title={musicOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
+        >
+          <span className="music-toggle-icon" aria-hidden="true">
+            {musicOn ? <Music2 size={20} /> : <VolumeX size={20} />}
+          </span>
+          <span className="music-toggle-text">
+            <strong>NHẠC NỀN</strong>
+            <small aria-live="polite">{musicError ? 'Không phát được · Thử lại' : musicOn ? 'Đang phát · Nhấn để tắt' : 'Đã tắt · Nhấn để bật'}</small>
+          </span>
+          <span className="music-toggle-equalizer" aria-hidden="true"><i /><i /><i /><i /></span>
+        </button>
+      )}
+      {!opened && <Envelope onStart={startMusic} onOpen={() => { setOpened(true); window.scrollTo({ top: 0, behavior: 'instant' }); }} />}
     </>
   );
 }

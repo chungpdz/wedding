@@ -9,7 +9,9 @@ function timeLabel(value: number) {
   return `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, '0')}`;
 }
 
-export default function WeddingFilm() {
+type Props = { onOpenChange?: (isOpen: boolean) => void };
+
+export default function WeddingFilm({ onOpenChange }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -21,12 +23,15 @@ export default function WeddingFilm() {
   const [error, setError] = useState(false);
   useScrollAnimation(sectionRef);
 
+  const openFilm = () => { onOpenChange?.(true); setOpen(true); setError(false); };
+  const closeFilm = () => { onOpenChange?.(false); setOpen(false); };
+
   useEffect(() => {
     if (!open) return;
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
-    const key = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setOpen(false); };
+    const key = (ev: KeyboardEvent) => { if (ev.key === 'Escape') closeFilm(); };
     window.addEventListener('keydown', key);
     videoRef.current?.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     return () => {
@@ -34,7 +39,7 @@ export default function WeddingFilm() {
       window.removeEventListener('keydown', key);
       document.body.style.overflow = oldOverflow;
     };
-  }, [open]);
+  }, [open, onOpenChange]);
 
   const togglePlay = async () => {
     const video = videoRef.current;
@@ -62,17 +67,17 @@ export default function WeddingFilm() {
       <div className="film-frame container" data-reveal data-mask>
         <Photo src={weddingConfig.filmPoster} alt="Ảnh bìa bộ phim cưới" />
         <div className="film-poster-shade" />
-        <button type="button" className="film-play" onClick={() => { setOpen(true); setError(false); }} aria-label="Phát video">
+        <button type="button" className="film-play" onClick={openFilm} aria-label="Phát video">
           <Play size={26} fill="currentColor" /><span>XEM PHIM CƯỚI</span>
         </button>
         <span className="film-corner">YÊU THƯƠNG · KỶ NIỆM · HẠNH PHÚC</span>
       </div>
       {weddingConfig.isDemoVideo && <p className="demo-hint">Video minh hoạ CC0; thay đường dẫn trong <code>src/config/wedding.ts</code> bằng phim cưới thực tế.</p>}
       {open && (
-        <div className="video-modal" role="dialog" aria-modal="true" aria-label="Trình phát phim cưới" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
+        <div className="video-modal" role="dialog" aria-modal="true" aria-label="Trình phát phim cưới" onClick={(e) => { if (e.target === e.currentTarget) closeFilm(); }}>
           <div className="video-dialog">
             <div className="video-dialog-head"><span>THƯỚC PHIM TÌNH YÊU</span>
-              <button ref={closeRef} className="icon-button icon-light" onClick={() => setOpen(false)} aria-label="Đóng video"><X /></button></div>
+              <button ref={closeRef} className="icon-button icon-light" onClick={closeFilm} aria-label="Đóng video"><X /></button></div>
             <video ref={videoRef} src={weddingConfig.weddingVideo} poster={weddingConfig.filmPoster}
               playsInline muted={muted} preload="metadata"
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
