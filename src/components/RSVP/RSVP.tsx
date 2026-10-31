@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CheckCircle2, Heart, Send } from 'lucide-react';
+import { CheckCircle2, Flower, Heart, Send } from '../shared/Icons';
 import { weddingConfig } from '../../config/wedding';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
@@ -79,7 +79,7 @@ export default function RSVP() {
         <p>Sự hiện diện của bạn sẽ khiến ngày vui thêm ý nghĩa.</p>
       </div>
       <div className="rsvp-card container-narrow" data-reveal>
-        <div className="rsvp-ornament" aria-hidden="true">✳</div>
+        <div className="rsvp-ornament" aria-hidden="true"><Flower size="1em" strokeWidth={1} /></div>
         <Heart size={22} strokeWidth={1.1} className="rsvp-heart" aria-hidden="true" />
         <div className="rsvp-card-heading">
           <span className="eyebrow">SỰ HIỆN DIỆN CỦA BẠN LÀ NIỀM HẠNH PHÚC</span>

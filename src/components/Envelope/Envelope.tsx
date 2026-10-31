@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Flower, Heart } from '../shared/Icons';
 import { weddingConfig } from '../../config/wedding';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -36,8 +36,8 @@ export default function Envelope({ onOpen, onStart }: Props) {
 
   return (
     <div className="invitation-overlay" ref={rootRef} role="dialog" aria-modal="true" aria-label="Mở thiệp cưới">
-      <span className="intro-deco intro-deco-a" aria-hidden="true">✳</span>
-      <span className="intro-deco intro-deco-b" aria-hidden="true">✳</span>
+      <span className="intro-deco intro-deco-a" aria-hidden="true"><Flower size="1em" strokeWidth={0.8} /></span>
+      <span className="intro-deco intro-deco-b" aria-hidden="true"><Flower size="1em" strokeWidth={0.8} /></span>
       <div className="intro-topline">MỘT CHUYỆN TÌNH ĐẸP SẮP BẮT ĐẦU</div>
       <div className="intro-body">
         <span className="eyebrow intro-eyebrow">THIỆP MỜI THÀNH HÔN</span>
@@ -52,7 +52,7 @@ export default function Envelope({ onOpen, onStart }: Props) {
           </div>
           <div className="envelope-front" />
           <div className="envelope-flap" />
-          <div className="wax-seal"><span>♥</span></div>
+          <div className="wax-seal"><span><Heart size={25} fill="currentColor" strokeWidth={1.2} /></span></div>
         </div>
         <button type="button" className="button-primary open-invitation" onClick={open} disabled={opening}>
           <span>{opening ? 'Đang mở thiệp...' : 'Mở thiệp cưới'}</span><ArrowUpRight size={17} />

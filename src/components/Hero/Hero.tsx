@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown } from '../shared/Icons';
 import { weddingConfig } from '../../config/wedding';
 import { formatDate } from '../../utils/date';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -13,19 +13,52 @@ type Props = { entered: boolean; onNavigate: (selector: string) => void };
 export default function Hero({ entered, onNavigate }: Props) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  useEffect(() => {
+  // Chỉ khởi tạo animation trước khi trình duyệt vẽ frame đầu tiên sau khi mở thiệp.
+  // Dùng useLayoutEffect để tránh flash: DOM hiển thị rồi GSAP mới ẩn chữ.
+  useLayoutEffect(() => {
     if (!entered || !ref.current || reduced) return;
     const ctx = gsap.context(() => {
-      gsap.from('.hero-inner > *', { y: 38, autoAlpha: 0, filter: 'blur(8px)', stagger: .18, duration: 1.15, ease: 'power3.out' });
-      gsap.to('.hero-photo', { scale: 1.11, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: 1.2 } });
-      gsap.to('.hero-inner', { yPercent: 20, opacity: .3, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: 1.2 } });
+      const photo = ref.current!.querySelector<HTMLElement>('.hero-photo');
+      const content = ref.current!.querySelector<HTMLElement>('.hero-inner');
+      const lines = gsap.utils.toArray<HTMLElement>('.hero-inner > *');
+
+      // Entrance riêng; không animation filter/blur để tránh repaint nặng khi mới cuộn.
+      gsap.fromTo(lines,
+        { y: 24, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.15, duration: 0.95,
+          ease: 'power2.out', overwrite: 'auto', clearProps: 'opacity,visibility' },
+      );
+
+      // Ảnh Hero chỉ chuyển động theo ScrollTrigger. Không chạy đồng thời
+      // CSS Ken Burns animation trên chính ảnh này.
+      if (photo) {
+        gsap.fromTo(photo, { scale: 1.02, force3D: true }, {
+          scale: 1.10, force3D: true, ease: 'none',
+          scrollTrigger: {
+            trigger: ref.current, start: 'top top', end: 'bottom top',
+            scrub: 0.85, invalidateOnRefresh: true,
+          },
+        });
+      }
+
+      // Không scrub opacity của cả Hero: việc này xung đột về thị giác
+      // với opacity của từng dòng đang xuất hiện ở trên.
+      if (content) {
+        gsap.fromTo(content, { yPercent: 0, force3D: true }, {
+          yPercent: 9, force3D: true, ease: 'none',
+          scrollTrigger: {
+            trigger: ref.current, start: 'top top', end: 'bottom top',
+            scrub: 0.85, invalidateOnRefresh: true,
+          },
+        });
+      }
     }, ref);
     return () => ctx.revert();
   }, [entered, reduced]);
 
   return (
     <section className="hero" id="home" ref={ref}>
-      <div className="hero-photo"><Photo src={weddingConfig.heroImage} alt="Ảnh cưới lãng mạn" /></div>
+      <div className="hero-photo"><Photo src={weddingConfig.heroImage} alt="Ảnh cưới lãng mạn" loading="eager" decoding="sync" fetchPriority="high" /></div>
       <div className="hero-overlay" />
       <div className="hero-side-label">THIỆP MỜI NGÀY TRỌNG ĐẠI <span>·</span> {new Date(weddingConfig.weddingDate).getFullYear()}</div>
       <div className="hero-inner">

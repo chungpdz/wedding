@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, Copy, Gift, Heart, QrCode, Sparkles } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Flower, Gift, Heart, QrCode, Sparkles } from '../shared/Icons';
 import { weddingConfig, type WeddingBankAccount } from '../../config/wedding';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
@@ -55,8 +55,8 @@ function GiftCard({ person, name, account }: GiftCardProps) {
       <div className={`gift-card-inner ${flipped ? 'gift-card-is-flipped' : ''}`}>
         <div className="gift-face gift-face-front" aria-hidden={flipped} onClick={() => { if (!flipped) flip(true); }}>
           <span className="gift-face-border" aria-hidden="true" />
-          <div className="gift-front-flower flower-top" aria-hidden="true">✳</div>
-          <div className="gift-front-flower flower-bottom" aria-hidden="true">✳</div>
+          <div className="gift-front-flower flower-top" aria-hidden="true"><Flower size="1em" strokeWidth={0.85} /></div>
+          <div className="gift-front-flower flower-bottom" aria-hidden="true"><Flower size="1em" strokeWidth={0.85} /></div>
           <span className="gift-card-kicker">{person === 'bride' ? 'TẶNG CÔ DÂU' : 'TẶNG CHÚ RỂ'}</span>
           <div className="gift-medallion" aria-hidden="true"><Heart size={27} strokeWidth={1.3} /></div>
           <span className="gift-italic">Gửi một chút yêu thương</span>
@@ -73,7 +73,7 @@ function GiftCard({ person, name, account }: GiftCardProps) {
           >
             <QrCode size={17} strokeWidth={1.6} /> Lật thẻ xem mã QR
           </button>
-          <span className="gift-footer-ornament" aria-hidden="true">♡ &nbsp; ♡ &nbsp; ♡</span>
+          <span className="gift-footer-ornament" aria-hidden="true"><Heart size={16} /><Heart size={16} /><Heart size={16} /></span>
         </div>
 
         <div className="gift-face gift-face-back" aria-hidden={!flipped}>
@@ -129,8 +129,8 @@ export default function WeddingGifts() {
   useScrollAnimation(sectionRef);
   return (
     <section className="section gifts-section" id="gifts" ref={sectionRef}>
-      <div className="gifts-ambient-star gifts-star-one" aria-hidden="true">✳</div>
-      <div className="gifts-ambient-star gifts-star-two" aria-hidden="true">✳</div>
+      <div className="gifts-ambient-star gifts-star-one" aria-hidden="true"><Flower size="1em" strokeWidth={0.85} /></div>
+      <div className="gifts-ambient-star gifts-star-two" aria-hidden="true"><Flower size="1em" strokeWidth={0.85} /></div>
       <div className="section-heading" data-reveal>
         <span className="eyebrow">HỘP MỪNG CƯỚI</span>
         <span className="script heading-script">gửi chút yêu thương</span>

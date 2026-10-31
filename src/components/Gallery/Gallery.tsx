@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, X } from '../shared/Icons';
 import { weddingConfig } from '../../config/wedding';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import Photo from '../shared/Photo';
@@ -40,7 +40,7 @@ export default function Gallery() {
           <button type="button" className={`gallery-tile gallery-tile-${index % 8}`} key={`${src}-${index}`}
             onClick={() => setActive(index)} data-reveal aria-label={`Mở ảnh ${index + 1} trong album cưới`}>
             <Photo src={src} alt={`Kỷ niệm cưới số ${index + 1}`} />
-            <span className="gallery-tile-label"><span>KỶ NIỆM / 0{index + 1}</span><span>↗</span></span>
+            <span className="gallery-tile-label"><span>KỶ NIỆM / 0{index + 1}</span><span><ArrowUpRight size={18} /></span></span>
           </button>
         ))}
       </div>
@@ -58,7 +58,7 @@ export default function Gallery() {
           <div className="lightbox-center"><button className="icon-button icon-light" onClick={previous} aria-label="Ảnh trước"><ArrowLeft /></button>
             <img src={images[active]} alt={`Ảnh kỷ niệm ${active + 1}`} key={active} />
             <button className="icon-button icon-light" onClick={next} aria-label="Ảnh tiếp theo"><ArrowRight /></button></div>
-          <div className="lightbox-footer">MỘT PHẦN CÂU CHUYỆN TÌNH YÊU <span>♥</span></div>
+          <div className="lightbox-footer">MỘT PHẦN CÂU CHUYỆN TÌNH YÊU <span><Heart size={16} fill="currentColor" /></span></div>
         </div>
       )}
     </section>

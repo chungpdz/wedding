@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarPlus } from 'lucide-react';
+import { CalendarPlus, Flower, Heart } from '../shared/Icons';
 import { weddingConfig } from '../../config/wedding';
 import { downloadCalendar, formatDate, getCountdown } from '../../utils/date';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -24,7 +24,7 @@ export default function SaveTheDate() {
   return (
     <section className="section save-section" id="date" ref={ref}>
       <LazyPetals />
-      <div className="save-flower flower-left" aria-hidden="true">✳</div><div className="save-flower flower-right" aria-hidden="true">✳</div>
+      <div className="save-flower flower-left" aria-hidden="true"><Flower size="1em" strokeWidth={0.85} /></div><div className="save-flower flower-right" aria-hidden="true"><Flower size="1em" strokeWidth={0.85} /></div>
       <div className="section-heading save-heading" data-reveal>
         <span className="eyebrow">NGÀY HẠNH PHÚC CỦA CHÚNG MÌNH</span>
         <span className="script heading-script">đừng quên nhé</span>
@@ -37,7 +37,7 @@ export default function SaveTheDate() {
           <span className="calendar-month">{month}</span>
           <strong className="calendar-day">{day}</strong>
           <span className="calendar-year">{year}</span>
-          <div className="calendar-foot"><span>♥</span> {weddingConfig.groom} & {weddingConfig.bride} <span>♥</span></div>
+          <div className="calendar-foot"><span><Heart size={17} fill="currentColor" strokeWidth={1.2} /></span> {weddingConfig.groom} & {weddingConfig.bride} <span><Heart size={17} fill="currentColor" strokeWidth={1.2} /></span></div>
         </div>
         <div className="countdown-copy">
           <span className="eyebrow">ĐẾM NGƯỢC ĐẾN NGÀY CHUNG ĐÔI</span>

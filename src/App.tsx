@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Heart, Menu, Music2, VolumeX, X } from 'lucide-react';
+import { Heart, Menu, Music2, VolumeX, X } from './components/shared/Icons';
 import { weddingConfig } from './config/wedding';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import Envelope from './components/Envelope/Envelope';
@@ -49,7 +49,13 @@ export default function App() {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progressRef.current) progressRef.current.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
-      headerRef.current?.classList.toggle('header-scrolled', window.scrollY > window.innerHeight * 0.64);
+      // Ngưỡng có hysteresis để tránh chớp header ở ranh giới màu nền.
+      const header = headerRef.current;
+      if (header) {
+        const threshold = window.innerHeight * 0.64;
+        if (window.scrollY > threshold + 12) header.classList.add('header-scrolled');
+        else if (window.scrollY < threshold - 12) header.classList.remove('header-scrolled');
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -127,7 +133,7 @@ export default function App() {
       <footer className="site-footer">
         <span className="footer-monogram">{groomInitial} <i>&</i> {brideInitial}</span>
         <span>THƯƠNG GỬI · {weddingConfig.groom.toUpperCase()} & {weddingConfig.bride.toUpperCase()}</span>
-        <span>HẠNH PHÚC TRỌN ĐỜI ♡</span>
+        <span>HẠNH PHÚC TRỌN ĐỜI <Heart size={14} aria-hidden="true" /></span>
       </footer>
       {weddingConfig.backgroundMusic && (
         <audio

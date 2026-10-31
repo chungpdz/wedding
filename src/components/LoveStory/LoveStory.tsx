@@ -1,3 +1,4 @@
+import { Flower } from '../shared/Icons';
 import { useRef } from 'react';
 import { weddingConfig } from '../../config/wedding';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -29,7 +30,7 @@ export default function LoveStory() {
               <h3>{item.title}</h3>
               <span className="small-rule" />
               <p>{item.description}</p>
-              <div className="story-copy-bottom">CHUYỆN TÌNH VẪN TIẾP DIỄN <span>✳</span></div>
+              <div className="story-copy-bottom">CHUYỆN TÌNH VẪN TIẾP DIỄN <span><Flower size={22} strokeWidth={1.1} /></span></div>
             </div>
           </article>
         ))}

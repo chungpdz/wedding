@@ -1,3 +1,4 @@
+import { Flower } from '../shared/Icons';
 import { useRef } from 'react';
 import { weddingConfig } from '../../config/wedding';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -14,7 +15,7 @@ export default function FinalScene() {
         <span className="eyebrow">KHỞI ĐẦU CHO HẠNH PHÚC DÀI LÂU</span>
         <span className="script final-script">và từ đây...</span>
         <h2>mình mãi <i>bên nhau.</i></h2>
-        <span className="final-rule">✳</span>
+        <span className="final-rule"><Flower size={24} strokeWidth={1.2} /></span>
         <p className="final-names">{weddingConfig.groom} <em>&</em> {weddingConfig.bride}</p>
         <p className="final-thanks">Cảm ơn bạn đã cùng chúng mình viết nên một ngày thật đẹp.</p>
       </div>
