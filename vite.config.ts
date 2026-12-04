@@ -6,12 +6,23 @@ import { GET, POST } from './api/rsvp';
 // Khi deploy Vercel, thư mục /api được Vercel xử lý riêng.
 export default defineConfig(({ mode }) => {
   const serverEnv = loadEnv(mode, process.cwd(), '');
+  const configuredHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const siteOrigin = configuredHost ? `https://${configuredHost.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : '';
   if (serverEnv.GOOGLE_APPS_SCRIPT_URL) process.env.GOOGLE_APPS_SCRIPT_URL ??= serverEnv.GOOGLE_APPS_SCRIPT_URL;
   if (serverEnv.GOOGLE_APPS_SCRIPT_TOKEN) process.env.GOOGLE_APPS_SCRIPT_TOKEN ??= serverEnv.GOOGLE_APPS_SCRIPT_TOKEN;
 
   return {
     plugins: [
       react(),
+      {
+        name: 'absolute-social-metadata',
+        transformIndexHtml(html) {
+          if (!siteOrigin) return html;
+          return html
+            .replace(/content="\//g, `content="${siteOrigin}/`)
+            .replace(/href="\//g, `href="${siteOrigin}/`);
+        },
+      },
       {
         name: 'local-rsvp-endpoint',
         configureServer(server) {
