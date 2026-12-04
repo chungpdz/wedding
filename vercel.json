@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/tao-link", "destination": "/" },
+    { "source": "/tao-link/", "destination": "/" }
+  ]
+}
