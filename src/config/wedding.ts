@@ -44,6 +44,7 @@ export const weddingConfig = {
   quote: 'Giữa hàng triệu người, thật may mắn vì chúng mình đã tìm thấy nhau.',
   heroImage: '/images/anh-cuoi/optimized/WAGO6738.jpg',
   heroMobileImage: '/images/anh-cuoi/optimized/WAGO6536.jpg',
+  seoImage: '/images/anh-cuoi/optimized/WAGO6536.jpg',
   finalImage: '/images/anh-cuoi/optimized/WAGO6763.jpg',
   filmPoster: '/images/anh-cuoi/optimized/WAGO7180.jpg',
   galleryImages: [

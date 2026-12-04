@@ -44,6 +44,9 @@ export default function App() {
     const title = `Thiệp cưới ${weddingConfig.groom} & ${weddingConfig.bride}`;
     document.title = title;
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    const seoImage = new URL(weddingConfig.seoImage, window.location.origin).toString();
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', seoImage);
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', seoImage);
   }, []);
 
   useEffect(() => {
