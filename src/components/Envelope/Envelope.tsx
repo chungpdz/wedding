@@ -10,6 +10,7 @@ export default function Envelope({ onOpen, onStart }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [opening, setOpening] = useState(false);
+  const [recipientName] = useState(() => new URLSearchParams(window.location.search).get('to')?.trim() || '');
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -41,7 +42,10 @@ export default function Envelope({ onOpen, onStart }: Props) {
       <div className="intro-topline">MỘT CHUYỆN TÌNH ĐẸP SẮP BẮT ĐẦU</div>
       <div className="intro-body">
         <span className="eyebrow intro-eyebrow">THIỆP MỜI THÀNH HÔN</span>
-        <h1 className="intro-title">Trân trọng <i>kính mời.</i></h1>
+        <h1 className="intro-title">
+          Trân trọng <i>kính mời.</i>
+          {recipientName && <><br /><strong>{recipientName}</strong></>}
+        </h1>
         <p className="intro-subtitle">Một lời mời nhỏ, gửi đến người chúng mình yêu thương</p>
         <div className="envelope-assembly" aria-hidden="true">
           <div className="envelope-back" />
@@ -57,7 +61,7 @@ export default function Envelope({ onOpen, onStart }: Props) {
         <button type="button" className="button-primary open-invitation" onClick={open} disabled={opening}>
           <span>{opening ? 'Đang mở thiệp...' : 'Mở thiệp cưới'}</span><ArrowUpRight size={17} />
         </button>
-        <span className="intro-footnote">THƯƠNG GỬI · DÀNH RIÊNG CHO BẠN</span>
+        <span className="intro-footnote">THƯƠNG GỬI · {recipientName ? recipientName.toUpperCase() : 'DÀNH RIÊNG CHO BẠN'}</span>
       </div>
       <span className="intro-bottomline">CÙNG CHÚNG MÌNH LƯU GIỮ YÊU THƯƠNG</span>
     </div>

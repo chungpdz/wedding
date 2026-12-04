@@ -5,7 +5,7 @@
  */
 
 const RSVP_SHEET_NAME = 'Xác nhận tham dự';
-const RSVP_COLUMNS = ['Thời gian gửi', 'Họ và tên', 'Tham dự', 'Số khách', 'Lời nhắn', 'Mã xác nhận'];
+const RSVP_COLUMNS = ['Thời gian gửi', 'Họ và tên', 'Tham dự', 'Số khách', 'Bạn của', 'Lời nhắn', 'Mã xác nhận'];
 
 function doGet() {
   // Không tiết lộ dữ liệu/secret ra công khai.
@@ -22,10 +22,12 @@ function doPost(e) {
   const name = String(p.name || '').trim();
   const message = String(p.message || '').trim();
   const attendance = String(p.attendance || '');
+  const friendOf = String(p.friendOf || '');
   const guests = Number(p.guests);
   const submissionId = String(p.submissionId || '');
   const valid = name.length > 0 && name.length <= 120 && message.length <= 1000
     && (attendance === 'yes' || attendance === 'no')
+    && (friendOf === 'bride' || friendOf === 'groom')
     && Number.isInteger(guests)
     && (attendance === 'yes' ? guests >= 1 && guests <= 10 : guests === 0)
     && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(submissionId);
@@ -45,7 +47,7 @@ function doPost(e) {
 
     // Một mã xác nhận không được ghi trùng, kể cả khi khách nhấn gửi lại sau lỗi mạng.
     const last = sheet.getLastRow();
-    const duplicate = last > 1 && sheet.getRange(2, 6, last - 1, 1)
+    const duplicate = last > 1 && sheet.getRange(2, 7, last - 1, 1)
       .createTextFinder(submissionId).matchEntireCell(true).findNext();
     if (!duplicate) {
       sheet.appendRow([
@@ -53,6 +55,7 @@ function doPost(e) {
         safeSheetText_(name),
         attendance === 'yes' ? 'Có tham dự' : 'Không tham dự',
         guests,
+        friendOf === 'bride' ? 'Cô dâu' : 'Chú rể',
         safeSheetText_(message),
         submissionId,
       ]);

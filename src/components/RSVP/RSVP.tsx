@@ -3,14 +3,16 @@ import { CheckCircle2, Flower, Heart, Send } from '../shared/Icons';
 import { weddingConfig } from '../../config/wedding';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
-type FormData = { name: string; guests: number; attendance: 'yes' | 'no'; message: string; consent: boolean };
+type FormData = { name: string; guests: number; attendance: 'yes' | 'no'; friendOf: 'bride' | 'groom'; message: string; consent: boolean };
 type Connection = 'checking' | 'connected' | 'disconnected';
-const initial: FormData = { name: '', guests: 1, attendance: 'yes', message: '', consent: false };
+const initial: FormData = { name: '', guests: 1, attendance: 'yes', friendOf: 'bride', message: '', consent: false };
+
+const recipientNameFromLink = () => new URLSearchParams(window.location.search).get('to')?.trim().slice(0, 120) || '';
 
 export default function RSVP() {
   const ref = useRef<HTMLElement>(null);
   const submissionId = useRef<string | null>(null);
-  const [data, setData] = useState<FormData>(initial);
+  const [data, setData] = useState<FormData>(() => ({ ...initial, name: recipientNameFromLink() }));
   const [connection, setConnection] = useState<Connection>('checking');
   const [connectionHint, setConnectionHint] = useState('');
   const [sending, setSending] = useState(false);
@@ -54,7 +56,7 @@ export default function RSVP() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name, guests, attendance: data.attendance, message: data.message.trim(),
+          name, guests, attendance: data.attendance, friendOf: data.friendOf, message: data.message.trim(),
           submissionId: submissionId.current, website: '',
         }),
       });
@@ -90,7 +92,16 @@ export default function RSVP() {
         <form className="rsvp-form" onSubmit={submit}>
           <label htmlFor="guest-name">HỌ VÀ TÊN *</label>
           <input id="guest-name" type="text" maxLength={120} autoComplete="name" required placeholder="Tên của bạn" value={data.name} onChange={(e) => update('name', e.target.value)} />
-          <div className="rsvp-form-row">
+          <div style={{ marginTop: '12px' }}>
+            <fieldset className="rsvp-attendance">
+            <legend >BẠN SẼ THAM DỰ? *</legend>
+            <div className="attendance-choices">
+              <label><input type="radio" name="attendance" value="yes" checked={data.attendance === 'yes'} onChange={() => update('attendance', 'yes')} /><span>Có, mình sẽ đến</span></label>
+              <label><input type="radio" name="attendance" value="no" checked={data.attendance === 'no'} onChange={() => update('attendance', 'no')} /><span>Rất tiếc, mình không thể</span></label>
+            </div>
+          </fieldset>
+          </div>
+          <div className="rsvp-form-row rsvp-guest-count">
             <div>
               <label htmlFor="guest-count">SỐ NGƯỜI THAM DỰ *</label>
               <select id="guest-count" value={data.attendance === 'no' ? 0 : data.guests} disabled={data.attendance === 'no'} onChange={(e) => update('guests', Number(e.target.value))}>
@@ -98,14 +109,12 @@ export default function RSVP() {
                 {Array.from({ length: 10 }, (_, i) => <option value={i + 1} key={i + 1}>{i + 1} người</option>)}
               </select>
             </div>
-            <fieldset>
-              <legend>BẠN SẼ THAM DỰ? *</legend>
-              <div className="attendance-choices">
-                <label><input type="radio" name="attendance" value="yes" checked={data.attendance === 'yes'} onChange={() => update('attendance', 'yes')} /><span>Có, mình sẽ đến</span></label>
-                <label><input type="radio" name="attendance" value="no" checked={data.attendance === 'no'} onChange={() => update('attendance', 'no')} /><span>Rất tiếc, mình không thể</span></label>
-              </div>
-            </fieldset>
           </div>
+          <label htmlFor="guest-side">BẠN LÀ BẠN CỦA AI? *</label>
+          <select id="guest-side" value={data.friendOf} onChange={(e) => update('friendOf', e.target.value as FormData['friendOf'])}>
+            <option value="bride">Bạn cô dâu</option>
+            <option value="groom">Bạn chú rể</option>
+          </select>
           <label htmlFor="guest-message">LỜI NHẮN GỬI YÊU THƯƠNG</label>
           <textarea id="guest-message" rows={4} maxLength={1000} placeholder="Gửi lời chúc đến cô dâu và chú rể..." value={data.message} onChange={(e) => update('message', e.target.value)} />
           <label className="rsvp-consent"><input type="checkbox" required checked={data.consent} onChange={(e) => update('consent', e.target.checked)} />

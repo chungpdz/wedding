@@ -58,7 +58,7 @@ export default function Hero({ entered, onNavigate }: Props) {
 
   return (
     <section className="hero" id="home" ref={ref}>
-      <div className="hero-photo"><Photo src={weddingConfig.heroImage} alt="Ảnh cưới lãng mạn" loading="eager" decoding="sync" fetchPriority="high" /></div>
+      <div className="hero-photo"><Photo src={weddingConfig.heroImage} mobileSrc={weddingConfig.heroMobileImage} alt="Ảnh cưới lãng mạn" loading="eager" decoding="sync" fetchPriority="high" /></div>
       <div className="hero-overlay" />
       <div className="hero-side-label">THIỆP MỜI NGÀY TRỌNG ĐẠI <span>·</span> {new Date(weddingConfig.weddingDate).getFullYear()}</div>
       <div className="hero-inner">

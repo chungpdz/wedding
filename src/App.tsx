@@ -23,13 +23,15 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [musicError, setMusicError] = useState(false);
+  const [currentTrack, setCurrentTrack] = useState(0);
   const progressRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const musicPlayingRef = useRef(false);
   const shouldResumeAfterVideoRef = useRef(false);
   const scrollTo = useSmoothScroll(opened);
-  const groomInitial = weddingConfig.groom.trim().charAt(0).toUpperCase();
-  const brideInitial = weddingConfig.bride.trim().charAt(0).toUpperCase();
+  const groomInitial = weddingConfig.groomInitial;
+  const brideInitial = weddingConfig.brideInitial;
 
   useEffect(() => {
     const theme = weddingConfig.theme;
@@ -71,7 +73,8 @@ export default function App() {
   // Audio luôn được mount trước khi mở thiệp, tránh browser chặn autoplay.
   const startMusic = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || !weddingConfig.backgroundMusic) return;
+    const tracks = weddingConfig.backgroundMusic;
+    if (!audio || tracks.length === 0) return;
     audio.volume = Math.max(0, Math.min(1, weddingConfig.backgroundMusicVolume));
     setMusicError(false);
     void audio.play().catch(() => {
@@ -80,6 +83,19 @@ export default function App() {
       setMusicOn(false);
     });
   }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    const tracks = weddingConfig.backgroundMusic;
+    if (!audio || !musicPlayingRef.current || tracks.length === 0) return;
+    audio.volume = Math.max(0, Math.min(1, weddingConfig.backgroundMusicVolume));
+    audio.load();
+    void audio.play().catch(() => {
+      musicPlayingRef.current = false;
+      setMusicError(true);
+      setMusicOn(false);
+    });
+  }, [currentTrack]);
 
   const toggleMusic = () => {
     const audio = audioRef.current;
@@ -135,18 +151,18 @@ export default function App() {
         <span>THƯƠNG GỬI · {weddingConfig.groom.toUpperCase()} & {weddingConfig.bride.toUpperCase()}</span>
         <span>HẠNH PHÚC TRỌN ĐỜI <Heart size={14} aria-hidden="true" /></span>
       </footer>
-      {weddingConfig.backgroundMusic && (
+      {weddingConfig.backgroundMusic.length > 0 && (
         <audio
           ref={audioRef}
-          src={weddingConfig.backgroundMusic}
-          loop
+          src={weddingConfig.backgroundMusic[currentTrack]}
           preload="none"
-          onPlay={() => { setMusicOn(true); setMusicError(false); }}
-          onPause={() => setMusicOn(false)}
-          onError={() => { setMusicError(true); setMusicOn(false); }}
+          onPlay={() => { musicPlayingRef.current = true; setMusicOn(true); setMusicError(false); }}
+          onPause={() => { if (!audioRef.current?.ended) musicPlayingRef.current = false; setMusicOn(false); }}
+          onEnded={() => { musicPlayingRef.current = true; setCurrentTrack((track) => (track + 1) % weddingConfig.backgroundMusic.length); }}
+          onError={() => { musicPlayingRef.current = false; setMusicError(true); setMusicOn(false); }}
         />
       )}
-      {opened && weddingConfig.backgroundMusic && (
+      {opened && weddingConfig.backgroundMusic.length > 0 && (
         <button
           type="button"
           className={`music-toggle ${musicOn ? 'music-toggle--playing' : ''}`}

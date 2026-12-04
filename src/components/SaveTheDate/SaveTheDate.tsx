@@ -50,7 +50,7 @@ export default function SaveTheDate() {
             </div>
           )}
           <p>Hãy dành ngày {formatDate(weddingConfig.weddingDate)} để cùng chúng mình ghi lại những kỷ niệm đáng nhớ.</p>
-          <button type="button" className="button-outline" onClick={() => downloadCalendar(`${weddingConfig.groom} & ${weddingConfig.bride}`, weddingConfig.weddingDate, weddingConfig.reception.address)}>
+          <button type="button" className="button-outline" onClick={() => downloadCalendar(`${weddingConfig.groom} & ${weddingConfig.bride}`, weddingConfig.weddingDate, weddingConfig.groomEvents.reception.address)}>
             <CalendarPlus size={17} /> Lưu vào lịch
           </button>
         </div>

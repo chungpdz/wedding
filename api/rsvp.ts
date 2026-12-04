@@ -3,10 +3,12 @@
  * Không đưa GOOGLE_APPS_SCRIPT_URL hoặc GOOGLE_APPS_SCRIPT_TOKEN vào biến VITE_*.
  */
 type Attendance = 'yes' | 'no';
+type FriendOf = 'bride' | 'groom';
 type GuestInput = {
   name: string;
   guests: number;
   attendance: Attendance;
+  friendOf: FriendOf;
   message: string;
   submissionId: string;
   website?: string; // Honeypot, phải để trống.
@@ -76,10 +78,12 @@ export async function POST(request: Request): Promise<Response> {
   const name = typeof input?.name === 'string' ? input.name.trim() : '';
   const message = typeof input?.message === 'string' ? input.message.trim() : '';
   const attendance = input?.attendance;
+  const friendOf = input?.friendOf;
   const guests = input?.guests;
   const submissionId = typeof input?.submissionId === 'string' ? input.submissionId : '';
   if (input?.website) return makeJson({ ok: false, message: 'Dữ liệu không hợp lệ.' }, 400);
   if (!name || name.length > 120 || message.length > 1000 || !['yes', 'no'].includes(attendance)
+      || !['bride', 'groom'].includes(friendOf)
       || !Number.isInteger(guests) || (attendance === 'yes' && (guests < 1 || guests > 10))
       || (attendance === 'no' && guests !== 0)
       || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(submissionId)) {
@@ -89,7 +93,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const body = new URLSearchParams({
       secret: settings.token,
-      name, guests: String(guests), attendance, message, submissionId,
+      name, guests: String(guests), attendance, friendOf, message, submissionId,
     });
     // Gọi Google Apps Script trên máy chủ để không lộ token và tránh CORS.
     // Chỉ gửi POST một lần: gửi lại có thể tạo bản ghi trùng khi phản hồi thất lạc.

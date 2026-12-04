@@ -36,55 +36,98 @@ export type WeddingBankAccount = {
 export const weddingConfig = {
   groom: 'Đức Chung',
   bride: 'Hồng Ngọc',
-  weddingDate: '2027-03-20T17:00:00+07:00',
+  groomInitial: 'C',
+  brideInitial: 'N',
+  weddingDate: '2026-12-28T10:00:00+07:00',
   invitationSubtitle: 'Cùng chúng mình viết tiếp câu chuyện tình yêu',
   welcomeMessage: 'Thật hạnh phúc khi có bạn chung vui trong ngày trọng đại của chúng mình.',
   quote: 'Giữa hàng triệu người, thật may mắn vì chúng mình đã tìm thấy nhau.',
-  heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=82',
-  finalImage: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1800&q=82',
-  filmPoster: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1500&q=82',
+  heroImage: '/images/anh-cuoi/optimized/WAGO6738.jpg',
+  heroMobileImage: '/images/anh-cuoi/optimized/WAGO6536.jpg',
+  finalImage: '/images/anh-cuoi/optimized/WAGO6763.jpg',
+  filmPoster: '/images/anh-cuoi/optimized/WAGO7180.jpg',
   galleryImages: [
-    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1250&q=80',
-    'https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?auto=format&fit=crop&w=1250&q=80',
+    '/images/anh-cuoi/optimized/WAGO6299.jpg',
+    '/images/anh-cuoi/optimized/WAGO6342.jpg',
+    '/images/anh-cuoi/optimized/WAGO6395.jpg',
+    '/images/anh-cuoi/optimized/WAGO6440.jpg',
+    '/images/anh-cuoi/optimized/WAGO6490.jpg',
+    '/images/anh-cuoi/optimized/WAGO6528.jpg',
+    '/images/anh-cuoi/optimized/WAGO6536.jpg',
+    '/images/anh-cuoi/optimized/WAGO6602.jpg',
+    '/images/anh-cuoi/optimized/WAGO6670.jpg',
+    '/images/anh-cuoi/optimized/WAGO6683.jpg',
+    '/images/anh-cuoi/optimized/WAGO6732.jpg',
+    '/images/anh-cuoi/optimized/WAGO6738.jpg',
+    '/images/anh-cuoi/optimized/WAGO6763.jpg',
+    '/images/anh-cuoi/optimized/WAGO6888.jpg',
+    '/images/anh-cuoi/optimized/WAGO6892.jpg',
+    '/images/anh-cuoi/optimized/WAGO6914.jpg',
+    '/images/anh-cuoi/optimized/WAGO6938.jpg',
+    '/images/anh-cuoi/optimized/WAGO7092.jpg',
+    '/images/anh-cuoi/optimized/WAGO7164.jpg',
+    '/images/anh-cuoi/optimized/WAGO7173.jpg',
+    '/images/anh-cuoi/optimized/WAGO7180.jpg',
+    '/images/anh-cuoi/optimized/WAGO7235.jpg',
+    '/images/anh-cuoi/optimized/WAGO7320.jpg',
+    '/images/anh-cuoi/optimized/WAGO7330.jpg',
+    '/images/anh-cuoi/optimized/WAGO7443.jpg',
+    '/images/anh-cuoi/optimized/WAGO7501.jpg',
+    '/images/anh-cuoi/optimized/WAGO7515.jpg',
+    '/images/anh-cuoi/optimized/WAGO7551.jpg',
+    '/images/anh-cuoi/optimized/WAGO7556.jpg',
   ],
   loveStory: [
     {
-      eyebrow: '01 / Lần đầu gặp gỡ', date: 'Mùa xuân · 2023',
+      eyebrow: '01 / Lần đầu gặp gỡ', date: 'Mùa hè · 2023',
       title: 'Ngày mình gặp nhau',
       description: 'Có những cuộc gặp gỡ tưởng chừng thật tình cờ, nhưng lại trở thành điều đẹp đẽ nhất trong cuộc đời.',
-      image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1050&q=82',
+      image: '/images/anh-cuoi/optimized/WAGO6299.jpg',
     },
     {
       eyebrow: '02 / Buổi hẹn đầu tiên', date: 'Mùa thu · 2023',
       title: 'Buổi hẹn đầu tiên',
       description: 'Một buổi hẹn, những câu chuyện không dứt, và cảm giác ấm áp như đã quen nhau từ rất lâu.',
-      image: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1050&q=82',
+      image: '/images/anh-cuoi/optimized/WAGO6683.jpg',
     },
     {
-      eyebrow: '03 / Lời cầu hôn', date: 'Mùa hè · 2026',
+      eyebrow: '03 / Lời cầu hôn', date: 'Mùa thu · 2026',
       title: 'Lời hẹn ước trọn đời',
       description: 'Giữa vô vàn khoảnh khắc đáng nhớ, chúng mình chọn nắm tay nhau và nói lời hẹn ước trọn đời.',
-      image: 'https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1050&q=82',
+      image: '/images/anh-cuoi/optimized/WAGO7092.jpg',
     },
     {
       eyebrow: '04 / Hạnh phúc bắt đầu', date: 'Ngày của chúng mình',
       title: 'Một hành trình mới',
       description: 'Và chương mới bắt đầu, bên gia đình, bạn bè và những người luôn dành cho chúng mình tình yêu thương.',
-      image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1050&q=82',
+      image: '/images/anh-cuoi/optimized/WAGO7556.jpg',
     },
   ] satisfies LoveMoment[],
-  ceremony: {
-    date: '2027-03-20', time: '09:00', location: 'Địa điểm lễ thành hôn', address: '', mapUrl: '',
-  } satisfies EventDetail,
-  reception: {
-    date: '2027-03-20', time: '17:00', location: 'Địa điểm tiệc cưới', address: '', mapUrl: '',
-  } satisfies EventDetail,
+  // Mỗi bên có hai sự kiện riêng. Thay địa chỉ và mapUrl bằng thông tin thật.
+  groomEvents: {
+    ceremony: {
+      date: '2026-12-28', time: '10:00', location: 'Nhà trai — Đức Chung',
+      address: 'Sân bóng Đản Mỗ, Đông Anh, Hà Nội',
+      mapUrl: 'https://maps.app.goo.gl/kR5JexYLVrYvjUiR7',
+    } satisfies EventDetail,
+    reception: {
+      date: '2026-12-27', time: '16:00', location: 'Nhà trai — Đức Chung',
+      address: 'Sân bóng Đản Mỗ, Đông Anh, Hà Nội',
+      mapUrl: 'https://maps.app.goo.gl/kR5JexYLVrYvjUiR7',
+    } satisfies EventDetail,
+  },
+  brideEvents: {
+    ceremony: {
+      date: '2026-12-28', time: '10:00', location: 'Nhà gái — Hồng Ngọc',
+      address: '248 Việt Hùng, Đông Anh, Hà Nội',
+      mapUrl: 'https://maps.app.goo.gl/wEUTeScQgHuHGqsdA',
+    } satisfies EventDetail,
+    reception: {
+      date: '2026-12-27', time: '16:00', location: 'Nhà gái — Hồng Ngọc',
+      address: '248 Việt Hùng, Đông Anh, Hà Nội',
+      mapUrl: 'https://maps.app.goo.gl/wEUTeScQgHuHGqsdA',
+    } satisfies EventDetail,
+  },
   /**
    * Thông tin này sẽ HIỂN THỊ CÔNG KHAI trên thiệp cưới.
    * Bạn có thể điền QR ảnh do ngân hàng xuất (qrImage) HOẶC mã BIN + STK
@@ -93,21 +136,24 @@ export const weddingConfig = {
    */
   giftAccounts: {
     bride: {
-      bankName: '', bankBin: '', accountNumber: '', accountHolder: '',
-      qrImage: '', // Ví dụ: '/images/qr-co-dau.png'
+      bankName: 'Techcombank', bankBin: '', accountNumber: '1903 7184 9350 17', accountHolder: 'Nguyen Thi Hong Ngoc',
+      qrImage: '/images/qr/cropped/qr-co-dau.png',
       transferNote: 'MUNG CUOI CO DAU',
     } satisfies WeddingBankAccount,
     groom: {
-      bankName: '', bankBin: '', accountNumber: '', accountHolder: '',
-      qrImage: '', // Ví dụ: '/images/qr-chu-re.png'
+      bankName: 'MB Bank', bankBin: '', accountNumber: '0377514496', accountHolder: 'Phung Duc Chung',
+      qrImage: '/images/qr/cropped/qr-chu-re.png',
       transferNote: 'MUNG CUOI CHU RE',
     } satisfies WeddingBankAccount,
   },
-  // Public CC0 demo (a flower, not a wedding film). Replace with /videos/wedding-film.mp4.
-  weddingVideo: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-  isDemoVideo: true,
+  // Link YouTube của phim cưới. WeddingFilm sẽ tự chuyển sang URL embed khi mở modal.
+  weddingVideo: 'https://www.youtube.com/watch?v=eu4-aZxh3OU',
+  isDemoVideo: false,
   // Bài nhạc do bạn cung cấp; phát khi khách nhấn Mở thiệp, có nút bật/tắt.
-  backgroundMusic: '/audio/cuoi-nhau-di-yes-i-do.mp3',
+  backgroundMusic: [
+    '/audio/50-ve-sau.mp3',
+    '/audio/cuoi-nhau-di-yes-i-do.mp3',
+  ],
   backgroundMusicVolume: 0.55, // 0 (im lặng) → 1 (âm lượng đầy đủ).
   theme: {
     primary: '#F8E5E9', secondary: '#D9A1AC', background: '#FFF9F6',
