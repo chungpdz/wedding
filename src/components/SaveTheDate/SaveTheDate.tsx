@@ -32,11 +32,17 @@ export default function SaveTheDate() {
         <p>Một ngày đặc biệt sẽ trọn vẹn hơn khi có bạn ở đó.</p>
       </div>
       <div className="save-main container" data-reveal>
-        <div className="calendar-card" aria-label={formatDate(weddingConfig.weddingDate)}>
+        <div className="calendar-card" aria-label={`Dương lịch ${formatDate(weddingConfig.weddingDate)}, âm lịch ${weddingConfig.lunarWeddingDate}`}>
           <div className="calendar-cap">MÃI MÃI BÊN NHAU</div>
+          <span className="calendar-date-label">DƯƠNG LỊCH</span>
           <span className="calendar-month">{month}</span>
           <strong className="calendar-day">{day}</strong>
           <span className="calendar-year">{year}</span>
+          <span className="calendar-lunar-card" aria-label={`Âm lịch ${weddingConfig.lunarWeddingDate}`}>
+            <b>ÂM LỊCH</b>
+            <strong>{weddingConfig.lunarWeddingDay}</strong>
+            <small>THÁNG {weddingConfig.lunarWeddingMonth}<br />{weddingConfig.lunarWeddingYear}</small>
+          </span>
           <div className="calendar-foot"><span><Heart size={17} fill="currentColor" strokeWidth={1.2} /></span> {weddingConfig.groom} & {weddingConfig.bride} <span><Heart size={17} fill="currentColor" strokeWidth={1.2} /></span></div>
         </div>
         <div className="countdown-copy">
@@ -49,7 +55,7 @@ export default function SaveTheDate() {
               ))}
             </div>
           )}
-          <p>Hãy dành ngày {formatDate(weddingConfig.weddingDate)} để cùng chúng mình ghi lại những kỷ niệm đáng nhớ.</p>
+          <p>Hãy dành ngày {formatDate(weddingConfig.weddingDate)} <strong>(dương lịch)</strong> để cùng chúng mình ghi lại những kỷ niệm đáng nhớ.</p>
           <button type="button" className="button-outline" onClick={() => downloadCalendar(`${weddingConfig.groom} & ${weddingConfig.bride}`, weddingConfig.weddingDate, weddingConfig.groomEvents.reception.address)}>
             <CalendarPlus size={17} /> Lưu vào lịch
           </button>

@@ -65,7 +65,11 @@ export default function Hero({ entered, onNavigate }: Props) {
         <p className="hero-kicker">TRÂN TRỌNG KÍNH MỜI BẠN ĐẾN CHUNG VUI</p>
         <span className="hero-line" aria-hidden="true" />
         <h1 className="hero-names"><span>{weddingConfig.groom}</span><em>&</em><span>{weddingConfig.bride}</span></h1>
-        <p className="hero-event-date">{formatDate(weddingConfig.weddingDate)}</p>
+        <p className="hero-event-date">
+          <span className="hero-date-label">DƯƠNG LỊCH</span>
+          {formatDate(weddingConfig.weddingDate)}
+          <span className="hero-lunar-date"><b>ÂM LỊCH</b> · {weddingConfig.lunarWeddingDate}</span>
+        </p>
         <p className="hero-subline">Một ngày hạnh phúc, một đời bên nhau.</p>
       </div>
       <button type="button" className="hero-scroll" onClick={() => onNavigate('#story')} aria-label="Xem câu chuyện tình yêu">

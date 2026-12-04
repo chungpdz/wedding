@@ -12,7 +12,7 @@ function EventCard({ event, eyebrow, title, ceremony }: { event: EventDetail; ey
       <span className="eyebrow">{eyebrow}</span>
       <h3>{title}</h3>
       <div className="event-divider" />
-      <div className="event-date">{formatDate(event.date)}</div>
+      <div className="event-date"><span className="event-calendar-label">DƯƠNG LỊCH</span>{formatDate(event.date)}<span className="event-lunar-date"><b>ÂM LỊCH</b>{event.lunarDate}</span></div>
       <div className="event-time"><Clock3 size={20} />{event.time}</div>
       <div className="event-location"><MapPin size={18} /><div><strong>{event.location}</strong>
         <span>{event.address || 'Địa chỉ sẽ được cập nhật'}</span></div></div>

@@ -1,5 +1,6 @@
 export type EventDetail = {
   date: string;
+  lunarDate: string;
   time: string;
   location: string;
   address: string;
@@ -39,6 +40,10 @@ export const weddingConfig = {
   groomInitial: 'C',
   brideInitial: 'N',
   weddingDate: '2026-12-28T10:00:00+07:00',
+  lunarWeddingDate: '20 tháng 11 năm Bính Ngọ',
+  lunarWeddingDay: '20',
+  lunarWeddingMonth: '11',
+  lunarWeddingYear: 'Bính Ngọ',
   invitationSubtitle: 'Cùng chúng mình viết tiếp câu chuyện tình yêu',
   welcomeMessage: 'Thật hạnh phúc khi có bạn chung vui trong ngày trọng đại của chúng mình.',
   quote: 'Giữa hàng triệu người, thật may mắn vì chúng mình đã tìm thấy nhau.',
@@ -107,24 +112,24 @@ export const weddingConfig = {
   // Mỗi bên có hai sự kiện riêng. Thay địa chỉ và mapUrl bằng thông tin thật.
   groomEvents: {
     ceremony: {
-      date: '2026-12-28', time: '10:00', location: 'Nhà trai — Đức Chung',
+      date: '2026-12-28', lunarDate: '20 tháng 11 năm Bính Ngọ', time: '10:00', location: 'Nhà trai — Đức Chung',
       address: 'Sân bóng Đản Mỗ, Đông Anh, Hà Nội',
       mapUrl: 'https://maps.app.goo.gl/kR5JexYLVrYvjUiR7',
     } satisfies EventDetail,
     reception: {
-      date: '2026-12-27', time: '16:00', location: 'Nhà trai — Đức Chung',
+      date: '2026-12-27', lunarDate: '19 tháng 11 năm Bính Ngọ', time: '16:00', location: 'Nhà trai — Đức Chung',
       address: 'Sân bóng Đản Mỗ, Đông Anh, Hà Nội',
       mapUrl: 'https://maps.app.goo.gl/kR5JexYLVrYvjUiR7',
     } satisfies EventDetail,
   },
   brideEvents: {
     ceremony: {
-      date: '2026-12-28', time: '10:00', location: 'Nhà gái — Hồng Ngọc',
+      date: '2026-12-28', lunarDate: '20 tháng 11 năm Bính Ngọ', time: '10:00', location: 'Nhà gái — Hồng Ngọc',
       address: '248 Việt Hùng, Đông Anh, Hà Nội',
       mapUrl: 'https://maps.app.goo.gl/wEUTeScQgHuHGqsdA',
     } satisfies EventDetail,
     reception: {
-      date: '2026-12-27', time: '16:00', location: 'Nhà gái — Hồng Ngọc',
+      date: '2026-12-27', lunarDate: '19 tháng 11 năm Bính Ngọ', time: '16:00', location: 'Nhà gái — Hồng Ngọc',
       address: '248 Việt Hùng, Đông Anh, Hà Nội',
       mapUrl: 'https://maps.app.goo.gl/wEUTeScQgHuHGqsdA',
     } satisfies EventDetail,

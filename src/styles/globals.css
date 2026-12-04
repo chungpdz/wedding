@@ -170,6 +170,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-names { display: flex; flex-direction: column; align-items: center; gap: 0; font: 400 clamp(60px, 8.5vw, 118px)/1.22 var(--font-display); letter-spacing: -.04em; margin: 0; text-shadow: 0 6px 60px #30121c30; }
 .hero-names em { font: 400 clamp(60px, 7vw, 105px)/.7 var(--font-script); color: #ffe2e9; margin: 18px 0; }
 .hero-event-date { font: 400 25px var(--font-display); letter-spacing: .06em; margin: 26px 0 6px; }
+.hero-date-label { display: block; margin-bottom: 5px; font: 700 8px/1.2 var(--font-body); letter-spacing: .2em; }
+.hero-lunar-date { display: block; margin-top: 5px; font: inherit; letter-spacing: .03em; }.hero-lunar-date b { font: 700 8px/1.2 var(--font-body); letter-spacing: .18em; vertical-align: middle; }
 .hero-subline { font-size: 11px; letter-spacing: .14em; color: #fff6f5df; }
 .hero-scroll { position: absolute; bottom: 45px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 17px; background: transparent; border: 0; color: white; }
 .hero-scroll span { font-size: 9px; letter-spacing: .25em; font-weight: 700; }
@@ -224,10 +226,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .calendar-card { position: relative; min-height: 480px; background: #fffaf7; border: 12px solid #fff; outline: 1px solid #e5c9ca; box-shadow: 0 24px 70px #8f4c5c24, 0 0 0 1px #eacbcd inset; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-2deg); text-align: center; }
 .calendar-card::after { content: ''; position: absolute; inset: 18px; border: 1px solid #e5c6c5; pointer-events: none; }
 .calendar-cap { position: absolute; top: 49px; font-size: 9px; color: #bf9fa0; letter-spacing: .23em; font-weight: 700; }
-.calendar-month { font: italic 36px var(--font-display); color: var(--mauve); margin-top: 35px; }
-.calendar-day { font: 400 185px/.85 var(--font-display); letter-spacing: -.09em; padding-right: 18px; }
+.calendar-date-label { margin-top: 31px; color: #ad7d88; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+.calendar-month { font: italic 36px var(--font-display); color: var(--mauve); margin-top: 7px; }
+.calendar-day { font: 400 150px/.85 var(--font-display); letter-spacing: -.09em; padding-right: 18px; }
 .calendar-year { font: 500 35px var(--font-display); letter-spacing: .19em; color: var(--mauve); margin-top: 7px; }
-.calendar-foot { position: absolute; bottom: 49px; font: 18px var(--font-display); }.calendar-foot span { padding-inline: 11px; color: #d4a9ae; }
+.calendar-lunar-card { position: absolute; z-index: 2; right: 0%; top: 51%; width: 150px; min-height: 150px; padding: 13px 10px 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: #fffaf7eF; border: 1px solid #dfbcc0; outline: 1px solid #efd9d8; outline-offset: -6px; color: var(--mauve); transform: rotate(4deg); box-shadow: 0 8px 22px #8f4c5c12; }.calendar-lunar-card b { font: 700 11px/1.2 var(--font-body); letter-spacing: .16em; }.calendar-lunar-card strong { font: 400 54px/.85 var(--font-display); color: var(--ink); }.calendar-lunar-card small { color: #967983; font: 700 8px/1.35 var(--font-body); letter-spacing: .1em; text-align: center; }
+.calendar-foot { position: absolute; bottom: 43px; max-width: 82%; font: 18px/1.25 var(--font-display); }.calendar-foot span { padding-inline: 11px; color: #d4a9ae; }
 .countdown-copy h3 { font: 400 clamp(48px, 5.1vw, 74px)/1.17 var(--font-display); letter-spacing: -.035em; margin: 18px 0 27px; }.countdown-copy h3 i { color: var(--mauve); }
 .countdown { display: flex; gap: clamp(14px, 2vw, 27px); margin: 26px 0; }
 .countdown-unit { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 66px; }
@@ -293,7 +297,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .event-card > .eyebrow { display: block; margin-top: 29px; color: var(--mauve); }
 .event-card h3 { font: 400 clamp(32px, 3.2vw, 47px)/1.22 var(--font-display); margin: 12px 0 25px; }
 .event-divider { width: 54px; height: 1px; margin: 0 auto 29px; background: #cba5a9; }
-.event-date { font: italic 31px var(--font-display); }
+.event-date { font: italic 31px var(--font-display); }.event-calendar-label { display: block; margin-bottom: 5px; color: #ad7d88; font: 700 11px/1.2 var(--font-body); letter-spacing: .17em; }.event-lunar-date { display: block; margin-top: 8px; color: #967983; font: 700 15px / 1.2 var(--font-body); white-space: nowrap; }.event-lunar-date b { display: block; margin-bottom: 4px; color: var(--mauve); font: 700 11px/1.2 var(--font-display); letter-spacing: .1em; }
 .event-time { display: flex; width: fit-content; align-items: center; justify-content: center; gap: 10px; margin: 12px auto 0; color: var(--mauve); font: 400 30px/1.1 var(--font-script); text-align: center; }
 .event-time svg { flex: 0 0 auto; stroke-width: 1.5; }
 .event-location { margin: 30px auto 26px; display: flex; align-items: flex-start; justify-content: center; gap: 13px; max-width: 295px; font-size: 13px; line-height: 1.7; }
@@ -399,7 +403,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .story-copy p { margin: 18px 0 21px; line-height: 1.9; }
   .story-closing { margin-top: 90px; }.story-closing p { font-size: 29px; }
   .save-main { grid-template-columns: 1fr; max-width: 470px; gap: 55px; }
-  .calendar-card { min-height: 390px; }.calendar-cap { top: 40px; }.calendar-day { font-size: 145px; }.calendar-foot { bottom: 36px; }
+  .calendar-card { min-height: 390px; }.calendar-cap { top: 40px; }.calendar-day { font-size: 120px; }.calendar-lunar-card { right: 5%; top: 50%; width: 106px; min-height: 112px; }.calendar-lunar-card strong { font-size: 45px; }.calendar-foot { bottom: 29px; }
   .countdown-copy { text-align: center; }.countdown-copy h3 { font-size: 57px; line-height: 1.2; }.countdown-copy > p { margin: 27px auto; }
   .countdown { justify-content: center; gap: 14px; }.countdown-unit { min-width: 60px; }
   .petals-mount { display: none; }
