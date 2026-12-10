@@ -95,15 +95,32 @@ export async function POST(request: Request): Promise<Response> {
       secret: settings.token,
       name, guests: String(guests), attendance, friendOf, message, submissionId,
     });
+    console.info('[RSVP] Forwarding submission to Google Apps Script', {
+      friendOf,
+      attendance,
+      guests,
+    });
     // Gọi Google Apps Script trên máy chủ để không lộ token và tránh CORS.
     // Chỉ gửi POST một lần: gửi lại có thể tạo bản ghi trùng khi phản hồi thất lạc.
     let upstream = await fetch(settings.url, {
       method: 'POST',
       body,
-      redirect: 'follow',
+      // Apps Script trả 302 tới script.googleusercontent.com sau khi nhận POST.
+      // Bắt redirect thủ công để GET URL phản hồi ngay, tránh follow tự động thành 404 HTML.
+      redirect: 'manual',
       signal: AbortSignal.timeout(20000),
       headers: { Accept: 'application/json' },
     });
+
+    const redirectUrl = upstream.headers.get('location');
+    if (upstream.status >= 300 && upstream.status < 400 && redirectUrl) {
+      upstream = await fetch(redirectUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(10000),
+        headers: { Accept: 'application/json' },
+      });
+    }
 
     // Google ContentService có thể redirect sang script.googleusercontent.com.
     // Nếu redirect trả 404 tạm thời, chỉ GET lại URL phản hồi; KHÔNG POST lại.
