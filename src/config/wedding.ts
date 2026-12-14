@@ -50,7 +50,7 @@ export const weddingConfig = {
   heroImage: '/images/anh-cuoi/optimized/WAGO6738.jpg',
   heroMobileImage: '/images/anh-cuoi/optimized/WAGO6536.jpg',
   seoImage: '/images/seo/og-wedding-6536.jpg',
-  finalImage: '/images/anh-cuoi/optimized/WAGO6763.jpg',
+  finalImage: '/images/anh-cuoi/optimized/WAGO6892.jpg',
   filmPoster: '/images/anh-cuoi/optimized/WAGO7180.jpg',
   galleryImages: [
     '/images/anh-cuoi/optimized/WAGO6299.jpg',
