@@ -88,13 +88,13 @@ export const weddingConfig = {
       eyebrow: '01 / Lần đầu gặp gỡ', date: 'Mùa hè · 2023',
       title: 'Ngày mình gặp nhau',
       description: 'Có những cuộc gặp gỡ tưởng chừng thật tình cờ, nhưng lại trở thành điều đẹp đẽ nhất trong cuộc đời.',
-      image: '/images/anh-cuoi/optimized/WAGO6299.jpg',
+      image: '/images/anh-cuoi/optimized/WAGO6914.jpg',
     },
     {
       eyebrow: '02 / Buổi hẹn đầu tiên', date: 'Mùa thu · 2023',
       title: 'Buổi hẹn đầu tiên',
       description: 'Một buổi hẹn, những câu chuyện không dứt, và cảm giác ấm áp như đã quen nhau từ rất lâu.',
-      image: '/images/anh-cuoi/optimized/WAGO6683.jpg',
+      image: '/images/anh-cuoi/optimized/WAGO7330.jpg',
     },
     {
       eyebrow: '03 / Lời cầu hôn', date: 'Mùa thu · 2026',
@@ -142,7 +142,7 @@ export const weddingConfig = {
    */
   giftAccounts: {
     bride: {
-      bankName: 'Techcombank', bankBin: '', accountNumber: '1903 7184 9350 17', accountHolder: 'Nguyen Thi Hong Ngoc',
+      bankName: 'BIDV', bankBin: '', accountNumber: '2141024199', accountHolder: 'Nguyen Thi Hong Ngoc',
       qrImage: '/images/qr/cropped/qr-co-dau.png',
       transferNote: 'MUNG CUOI CO DAU',
     } satisfies WeddingBankAccount,

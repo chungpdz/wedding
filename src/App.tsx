@@ -14,8 +14,9 @@ import WeddingGifts from './components/WeddingGifts/WeddingGifts';
 import FinalScene from './components/FinalScene/FinalScene';
 
 const links = [
-  ['#story', 'Chuyện tình yêu'], ['#date', 'Ngày cưới'], ['#gallery', 'Album ảnh'],
-  ['#details', 'Địa điểm'], ['#rsvp', 'Xác nhận tham dự'], ['#gifts', 'Mừng cưới'],
+  ['#story', 'Chuyện tình yêu'], ['#date', 'Ngày cưới'], ['#details', 'Địa điểm'],
+  ['#rsvp', 'Xác nhận tham dự'], ['#gifts', 'Mừng cưới'], ['#gallery', 'Album ảnh'],
+  ['#film', 'Video cưới'],
 ] as const;
 
 export default function App() {
@@ -142,11 +143,11 @@ export default function App() {
         <Hero entered={opened} onNavigate={navigate} />
         <LoveStory />
         <SaveTheDate />
-        <Gallery />
-        <WeddingFilm onOpenChange={handleFilmOpenChange} />
         <WeddingDetails />
         <RSVP />
         <WeddingGifts />
+        <Gallery />
+        <WeddingFilm onOpenChange={handleFilmOpenChange} />
         <FinalScene />
       </main>
       <footer className="site-footer">
